@@ -44,3 +44,15 @@ tern实现的是restful风格的url路由，应用要实现自己的控制器，
 	      ...
    这样，类似于/service/1/process这样的请求将被分配到上述index()方法来处理。
 * 名为HomeController的控制器类是应用或包下的默认控制器；
+* @Route修饰中指定的路径中$s指代字符串类型，%s指代数字类型；类似[doing|active|complete|suspend]则指代可枚举的值类型(此例限定取值必须为doing、active、complete、suspend中的其中之一)。类型标识后可跟数字，如%1，表示路径的这一部分匹配到方法的第一个参数，且该参数类型为数字。类型后可跟字符串，如%Id，表示匹配到名称为id的数字型参数。参数后跟?表示是可选的参数。
+* 控制器对支持的resultful方法约定如下  
+
+| Controller方法  | 映射路径    | 默认http方法  | 意义         |  
+| ----------------|:-----------|:------------:| -------------|  
+| index           | /          | GET          | 请求所有数据  |
+| _new            | /new       | GET          | 请求建立(新增)数据|
+| create          | /create    | POST         | 提交建立(新增)的数据|
+| edit            | /%s1/edit  | GET          | 请求编辑数据  |
+| update          | /%s1/update| POST         | 提交/更新数据 |
+| delete          | /%s1/delete| POST         | 删除数据      |
+| show            | /%s1       | GET          | 请求数据的明细信息|
