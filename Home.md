@@ -1,1 +1,2 @@
-Welcome to the tern wiki!
+1. MVC框架
+   * [Controoler控制器](Controller)
