@@ -52,7 +52,18 @@ tern实现的是restful风格的url路由，应用要实现自己的控制器，
 | index           | /          | GET          | 请求所有数据  |
 | _new            | /new       | GET          | 请求建立(新增)数据|
 | create          | /create    | POST         | 提交建立(新增)的数据|
-| edit            | /%s1/edit  | GET          | 请求编辑数据  |
-| update          | /%s1/update| POST         | 提交/更新数据 |
-| delete          | /%s1/delete| POST         | 删除数据      |
-| show            | /%s1       | GET          | 请求数据的明细信息|
+| edit            | /%1/edit   | GET          | 请求编辑数据  |
+| update          | /%1/update | POST         | 提交/更新数据 |
+| delete          | /%1/delete | POST         | 删除数据      |
+| show            | /%1        | GET          | 请求数据的明细信息|
+* 控制器方法若返回字符串，则该字符串须是指定模板的路径，否则如上面TestController.index()方法中向HttpStream对象中写入了内容，则该内容直接会成为向客户端的输出内容，如果以上两种情况都不是，则以路由路径去寻找该请求的模板。如TestController.page1()方法，对应的模板路径就是test/page1.html(模板的物理根路径在WEB-INF/views目录下)。
+* tern默认采用freemarker模板，在模板页面中，可以访问的数据/变量如下  
+
+| 模板中的变量引用  | 得到的结果                 |  
+| --------------  |---------------------------|    
+| ${val}           | == request.getAttribute("val") |  
+| ${session.val}   | == session.getAttribute("val") |
+| ${params.val}    | == request.getParameter("val") | 
+| ${app.val}       | == application.getAttribute("val") |
+| ${HOME}          | 结果为web app的根目录路径        |
+| ${URL}           | 结果为当前HTTP请求的URL路径      |    
