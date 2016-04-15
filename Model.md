@@ -20,26 +20,26 @@ Model的定义包括其数据表的名称、所包含的列（列名、列的数
   对于简单的数据表，没有外键、不用处理枚举值等，Model类会自动从数据库中读取该表的元数据，生成Model类的实例作为该表的模型。
 * YamlModelReader:在yaml文件中描述    
     
-      name:     t_pet        #对应的数据表的名称
-      caption:  宠物信息      #模型的显示名称--在进行UI展示的时候有用
-      repr:     name         #名称字段（columns中需存在该字段）
+        name:     t_pet        #对应的数据表的名称
+        caption:  宠物信息      #模型的显示名称--在进行UI展示的时候有用
+        repr:     name         #名称字段（columns中需存在该字段）
 
-      columns:
-          - {name : petID, type : id, auto : false, caption : 宠物ID}
-          - {name : name, type : string , caption : 宠物名称, nullable : false, max : 8, min : 2}
-          - {name : age,  type : numeric,caption : 年龄 , max : 100,min : 1}
-          - {name : price,type : numeric,caption : 价格 , scale : 2}
-          - {name : clsID,type : numeric,caption : 种类}
-          - {name : birthday,type : datetime,caption : 出生日期,format: "yyyy-MM-dd"}
-          - {name : isHealth,type : bool,caption : 是否健康}
-          - {name : sex,type : enum,caption : 性别, ref : gender}
+        columns:
+            - {name : petID, type : id, auto : false, caption : 宠物ID}
+            - {name : name, type : string , caption : 宠物名称, nullable : false, max : 8, min : 2}
+            - {name : age,  type : numeric,caption : 年龄 , max : 100,min : 1}
+            - {name : price,type : numeric,caption : 价格 , scale : 2}
+            - {name : clsID,type : numeric,caption : 种类}
+            - {name : birthday,type : datetime,caption : 出生日期,format: "yyyy-MM-dd"}
+            - {name : isHealth,type : bool,caption : 是否健康}
+            - {name : sex,type : enum,caption : 性别, ref : gender}
     
-      relations:
-          - name: petclass       #引用的其他模型
-            #ref:  t_petclass
-            mode: belong
-            map:                 #与引用模型的字段映射关系
-                - [clsID,clsID]
+        relations:
+            - name: petclass       #引用的其他模型
+              #ref:  t_petclass
+              mode: belong
+              map:                 #与引用模型的字段映射关系
+                  - [clsID,clsID]
 
 * DBModelReader:存储于数据库中的定义
   参见tern/sql/schema.sql中，定义了iap_entities、iap_columns、iap_relations、iap_relation_map这几张表，可分别用来存储Model定义、Model的列/字段定义、Model之间的关系定义、关系中的字段映射关系。
@@ -91,28 +91,28 @@ Model的定义包括其数据表的名称、所包含的列（列名、列的数
 
 * 新增记录
 
-       Model model = Model.from("pet");
-       Record newPet = model.create(); //创建一条记录
-       newPet.set("name" ,"my cat");
-       newPet.set("age" ,2);
-       newPet.save();                  //持久化保存到数据库
+         Model model = Model.from("pet");
+         Record newPet = model.create(); //创建一条记录
+         newPet.set("name" ,"my cat");
+         newPet.set("age" ,2);
+         newPet.save();                  //持久化保存到数据库
        
 * 修改记录
        
-       Model model = Model.from("pet");
-       Record pet = model.find(1);  //从数据库中得到petID=1的宠物记录
-       pet.set("name" ,"the new name");
-       pet.save();                  //持久化保存到数据库
+         Model model = Model.from("pet");
+         Record pet = model.find(1);  //从数据库中得到petID=1的宠物记录
+         pet.set("name" ,"the new name");
+         pet.save();                  //持久化保存到数据库
        
 * 删除记录
 
-       Model model = Model.from("pet");
-       model.delete(1);  //从数据库中删除
+         Model model = Model.from("pet");
+         model.delete(1);  //从数据库中删除
        
   或者：
   
-      Record pet = model.find(1);  //从数据库中得到petID=1的宠物记录
-      pet.delete();     //从数据库中删除
+        Record pet = model.find(1);  //从数据库中得到petID=1的宠物记录
+        pet.delete();     //从数据库中删除
        
 ## 其他
    * RecordSet实现了Iterable接口
