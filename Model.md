@@ -66,7 +66,7 @@ Model的定义包括其数据表的名称、所包含的列（列名、列的数
   上例中，pet模型中定义了关系petclass，切且petclass.clsID对应到pet.clsID字段，表现在数据库中，就是一个外键引用关系。
   
       long clsId = petRecord.getLong("clsID"); //得到pet记录的clsID字段的值
-      Record petClsRecord = (Record)petRecord.getLong("petclass");  //得到petclass关系引用的记录
+      Record petClsRecord = (Record)petRecord.get("petclass");  //得到petclass关系引用的记录
       if(petClsRecord.getId() == clsId)
       {
           //...,以上的判断将会成立
